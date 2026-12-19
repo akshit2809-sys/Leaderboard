@@ -188,7 +188,7 @@ body.nopay .beat,body.nopay #take,body.nopay .amt>button,body.nopay .cbox>.clink
   <div id="fbar" style="display:none"></div>   <section class="hero" aria-labelledby="h">
     <h1 id="h">Build your personal brand. Get noticed.</h1>
     <p>A global leaderboard for personal brands. Add your profile or website, climb the ranks, and stand where people look first. Higher rank means more visibility and discovery. Higher rank means more visibility.</p>
-    <div class="beat"><span>Price to take #1:</span><div class="n" id="beat">1</div></div>
+    <div class="beat" style="display:none"><span>Price to take #1:</span><div class="n" id="beat">1</div></div>
     <div class="king">
       <span class="crown">👑</span>
       <div class="grow"><div class="kl">Top spot right now</div><div class="kn" id="kn">Nobody yet</div></div>
@@ -323,8 +323,8 @@ body.nopay .beat,body.nopay #take,body.nopay .amt>button,body.nopay .cbox>.clink
     document.querySelectorAll('#board li[data-id]').forEach(function(li){oldPos[li.dataset.id]=li.getBoundingClientRect().top});
 
     var top=rows.length?rows[0].total_paid:0;
-    countTo($('beat'),prev.beat,top+1);prev.beat=top+1;
-    $('kn').textContent=rows.length?rows[0].name+' · '+'$'+rows[0].total_paid:'Nobody yet. The top spot is open.';
+    countTo($('beat'),prev.beat,top+1);prev.beat=top+1;var bt=document.querySelector('.beat');if(bt)bt.style.display=rows.length?'':'none';
+    $('kn').textContent=rows.length?rows[0].name+' · '+'$'+rows[0].total_paid:'The #1 spot is open. List your profile free to claim it.';
 
     var ol=$('board');ol.textContent='';
     if(!rows.length)ol.appendChild(el('li','pitch','No listings yet. Be the first to claim #1.'));
